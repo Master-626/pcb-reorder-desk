@@ -1,0 +1,22 @@
+{
+  "title": "Lantern Tile · LED controller / reorder B",
+  "baseline": {
+    "unit": "mm",
+    "bottomView": "top",
+    "bom": "ref,part,footprint\n\"FID1,FID2,FID3\",PCB.FID,FID-1\n\"D1,D2\",AMBER-A,LED-0805\n\"C1\",100N-X7R,C-0603\n\"C9\",10U-X5R,C-0805\n\"R1\",RES-1K,R-0603\n\"R8\",RES-4K7,R-0603\n\"U1\",LED-CTRL-A,QFN-16\n\"J1\",HARNESS-2,JST-PH2\n",
+    "cpl": "ref,x,y,side,angle\nFID1,0,0,top,0\nFID2,40,0,top,0\nFID3,4,30,top,0\nD1,11,9,bottom,330\nD2,23,9,top,90\nC1,15,15,top,0\nC9,30,17,top,0\nR1,8,16,top,180\nR8,17,23,bottom,90\nU1,25,21,bottom,45\nJ1,5,19,top,360\n"
+  },
+  "candidate": {
+    "unit": "in",
+    "bottomView": "bottom",
+    "bom": "ref,part,footprint\n\"FID1,FID2,FID3\",PCB.FID,FID-1\n\"D1,D2\",AMBER-A,LED-0805\n\"C1\",100N-X7R,C-0402\n\"C9\",10U-X5R,C-0805\n\"R1\",RES-2K2,R-0603\n\"U1\",LED-CTRL-A,QFN-16\n\"J1\",HARNESS-2,JST-PH2\n\"TP2\",PAD-1MM,TEST-1\n",
+    "cpl": "ref,x,y,side,angle\nFID1,0.393700787,2.362204724,top,270\nFID2,0.393700787,0.787401575,top,270\nFID3,1.57480315,2.204724409,top,270\nD1,-0.748031496,1.929133858,bottom,300\nD2,0.748031496,1.456692913,top,90\nC1,0.984251969,1.712598425,top,270\nR1,1.023622047,2.047244094,top,90\nU1,1.220472441,1.377952756,top,315\nJ1,1.141732283,2.165354331,top,270\nTP2,1.417322835,1.181102362,top,270\n"
+  },
+  "anchors": [
+    "FID1",
+    "FID2"
+  ],
+  "checkpoint": "FID3",
+  "tolerance": 0.1,
+  "angleTolerance": 0.1
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "pcb-reorder-desk",
+  "members": [
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md",
+    "cli.mjs",
+    "index.html",
+    "src/app.mjs",
+    "src/engine.mjs",
+    "src/style.css",
+    "examples/case.json",
+    "docs/architecture.md",
+    "docs/research.md",
+    "docs/export-check.md"
+  ],
+  "version": "1.0.0"
+}
