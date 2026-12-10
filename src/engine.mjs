@@ -196,6 +196,7 @@ function registration(base,cand,anchors,checkpoint,tol) {
      !checkpoint || anchors.some(v=>!v))return fail('Provide two distinct anchors and a separate checkpoint');
   const bp=[],cp=[];
   for(const ref of [...anchors,checkpoint]){
+    if(/[?*]/.test(ref))return fail(ref+': placeholder designator cannot establish registration identity');
     const b=base.get(ref),c=cand.get(ref);
     if(!b?.poseOK || !c?.poseOK)return fail(ref+': missing, duplicated, or invalid placement for registration');
     if(b.side!==c.side)return fail(ref+': registration marker changed side');
