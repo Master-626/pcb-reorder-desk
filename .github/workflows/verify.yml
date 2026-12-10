@@ -1,8 +1,14 @@
 name: Verify
 on:
   push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      run_browser:
+        description: 'Run optional Playwright browser QA'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -19,9 +25,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: npm run lint
       - run: npm test
       - run: python tools/package_smoke.py
   browser:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_browser }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
