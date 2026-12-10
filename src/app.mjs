@@ -1,4 +1,5 @@
 import {analyze} from './engine.mjs';
+import {csvEvidence} from './export.mjs';
 
 const $=id=>document.getElementById(id), plain=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
 const create=(tag,text=null,cls='')=>{const n=document.createElement(tag);if(text!==null)n.textContent=String(text);if(cls)n.className=cls;return n};
@@ -65,11 +66,8 @@ function commit(d,a,ds,isExample){data=d;report=a;decisions=ds;sample=isExample;
 }
 const loadDemo=safe(async(initial=false)=>{if(!initial&&!replaceOK())return;const res=await fetch('./examples/case.json',{cache:'no-store'});if(!res.ok)throw Error('Bundled example could not be loaded.');const d=await res.json(),a=analyze(d);commit(d,a,Object.create(null),true);dirty=false;go('board');say(initial?'':'Bundled revision pair loaded.');});
 $('demo').onclick=()=>loadDemo(false);
-function csvCell(v){let s=String(v??'');if(/^[=+@-]/.test(s.trimStart())||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
 $('export-csv').onclick=()=>{if(!report)return;
- const out=[['row_id','ref','finding','changes','accepted_part','candidate_part','distance_mm','rotation_delta_deg','reason','decision','reviewer','note','audit_id','evidence_json']];
- for(const r of report.rows){const d=decisions[r.id]||{};out.push([r.id,r.ref,r.status,r.changes.join(';'),r.before?.part,r.after?.part,fmt(r.evidence.distanceMm),fmt(r.evidence.rotationDeltaDeg),r.evidence.reasons.join(';'),d.state,d.reviewer,d.note,report.auditId,JSON.stringify(r.evidence)]);}
- download('pcb-review-evidence.csv','\uFEFF'+out.map(line=>line.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');say('CSV evidence download requested. All references are included.');
+ download('pcb-review-evidence.csv',csvEvidence(report,decisions),'text/csv;charset=utf-8');say('CSV evidence download requested. All references are included.');
 };
 $('export-json').onclick=()=>{if(!report)return;download('pcb-review-evidence.json',JSON.stringify({format:'pcb-reorder-evidence',version:1,...report,decisions},null,2),'application/json');say('JSON evidence download requested. It is not a programming or placement file.');};
 $('save-session').onclick=()=>{if(!report)return;download('pcb-review-session.json',JSON.stringify({format:'pcb-reorder-session',version:1,case:data,auditId:report.auditId,decisions},null,2),'application/json');dirty=false;say('Session download requested. Keep the file to resume this review.');};
